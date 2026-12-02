@@ -6,6 +6,7 @@
   always does; off: it never does, even if it is silver, Dawnbreaker or has an undead bane enchantment. Add what you
   hold with one click, or find any loaded weapon or arrow by name. The list counts for everyone who uses the weapon and
   is kept in `SKSE/Plugins/IncorporealGhosts_Weapons.json`, so updating the mod keeps it
+- Simplified Chinese translation (pick it on the Language page; Chinese is now shown as Traditional Chinese)
 
 ## 2.1
 

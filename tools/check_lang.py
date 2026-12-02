@@ -13,7 +13,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SOURCES = [ROOT / "src" / n for n in ("Menu.cpp", "main.cpp", "Poison.cpp", "Detect.cpp", "Ghosts.cpp")]
 LANG_DIR = ROOT / "res" / "SKSE" / "Plugins" / "IncorporealGhosts" / "lang"
-LANGUAGES = ["french", "german", "italian", "spanish", "polish", "russian", "japanese", "chinese"]
+LANGUAGES = ["french", "german", "italian", "spanish", "polish", "russian", "japanese", "chinese", "simplified_chinese"]
 LIT = r'"((?:[^"\\]|\\.)*)"'
 
 
