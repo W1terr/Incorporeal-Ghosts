@@ -72,5 +72,22 @@
 	"Silver weapons count": "銀製武器也算",
 	"Every weapon and ammo made of silver (WeapMaterialSilver): Silver Sword, Silver Greatsword, Bloodskal Blade, modded silver weapons.": "所有銀製武器與彈藥（WeapMaterialSilver）：銀劍、銀製巨劍、血骷髏之刃、模組的銀製武器。",
 	"Dawnbreaker counts": "破曉也算",
-	"Also when a mod changes its enchantment or adds its own versions of it with the same enchantment (Zim's Immersive Artifacts...).": "即使模組更改其附魔或加入使用相同附魔的版本也算（Zim's Immersive Artifacts……）。"
+	"Also when a mod changes its enchantment or adds its own versions of it with the same enchantment (Zim's Immersive Artifacts...).": "即使模組更改其附魔或加入使用相同附魔的版本也算（Zim's Immersive Artifacts……）。",
+	"Weapons": "武器",
+	"Single weapons can be switched on or off on the Weapons page.": "可在「武器」頁面單獨開啟或關閉個別武器。",
+	"Choose for single weapons and ammo whether they hurt ghosts. The list has the last word: a weapon in it with \"Hurts ghosts\" on always does, with it off it never does, whatever the switches on the Settings page say (silver, enchantments...). Spectral Poison works on any weapon.": "為個別武器與彈藥選擇是否能傷害鬼魂。清單擁有最終決定權：清單中勾選「能傷害鬼魂」的武器一定能傷害鬼魂，取消勾選則絕不能，不論設定頁面的開關如何（銀製、附魔……）。靈體毒藥對任何武器都有效。",
+	"In your hands": "手中的武器",
+	"hurts ghosts": "能傷害鬼魂",
+	"in the list": "已在清單中",
+	"Add to the list": "加入清單",
+	"Weapon list": "武器清單",
+	"Hurts ghosts on: the weapon or ammo always hurts ghosts. Off: it never does, even if it is silver or has an undead bane enchantment. It counts for everyone who uses it, followers and enemies too.": "勾選能傷害鬼魂：該武器或彈藥一定能傷害鬼魂。取消勾選：即使是銀製或帶有剋制不死生物的附魔也絕不能。適用於所有使用者，包括追隨者與敵人。",
+	"Hurts ghosts": "能傷害鬼魂",
+	"Weapon": "武器",
+	"{} is not loaded": "{} 未載入",
+	"Find a weapon": "尋找武器",
+	"part of its name": "名稱的一部分",
+	"Weapons and ammo (arrows, bolts) from every loaded plugin. Added ones get the opposite of what they are now: an ordinary weapon starts as hurting ghosts, a silver one as not; switch it in the list.": "所有已載入插件中的武器與彈藥（箭、弩矢）。加入的項目會設為與目前相反：普通武器起初為能傷害鬼魂，銀製武器為不能；可在清單中切換。",
+	"No weapon or ammo has that in its name": "沒有名稱包含這段文字的武器或彈藥",
+	"Add": "加入"
 }

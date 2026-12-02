@@ -92,6 +92,7 @@ namespace Menu
 			Hint("Weapons enchanted with Turn Undead (Blessed / Sanctified / Holy...), Red Eagle's Bane, Auriel's Bow.");
 			Checkbox(Id("Bound weapons count").c_str(), &s.boundWeapons);
 			Hint("Bound Sword, Bow, Battleaxe, Dagger and every other conjured weapon, yours and your followers'.");
+			TextDisabled("%s", T("Single weapons can be switched on or off on the Weapons page."));
 
 			Heading("Yrden");
 			SliderFloat(Id("Radius").c_str(), &s.yrdenRadius, 0.5f, 2.0f, "x %.2f");
@@ -197,6 +198,236 @@ namespace Menu
 			}
 		}
 
+		// ---- the Weapons page: single weapons and ammo that hurt ghosts, or never do
+
+		std::string Lower(std::string_view a_text)
+		{
+			if (a_text.empty()) {
+				return {};
+			}
+			const int    size = static_cast<int>(a_text.size());
+			std::wstring wide(static_cast<std::size_t>(MultiByteToWideChar(CP_UTF8, MB_ERR_INVALID_CHARS, a_text.data(), size, nullptr, 0)), L'\0');
+			if (wide.empty()) {
+				std::string out(a_text);  // not UTF-8: A-Z only
+				std::ranges::transform(out, out.begin(), [](unsigned char c) { return static_cast<char>(std::tolower(c)); });
+				return out;
+			}
+			MultiByteToWideChar(CP_UTF8, 0, a_text.data(), size, wide.data(), static_cast<int>(wide.size()));
+			CharLowerBuffW(wide.data(), static_cast<DWORD>(wide.size()));
+			std::string out(static_cast<std::size_t>(WideCharToMultiByte(CP_UTF8, 0, wide.data(), static_cast<int>(wide.size()), nullptr, 0, nullptr, nullptr)), '\0');
+			WideCharToMultiByte(CP_UTF8, 0, wide.data(), static_cast<int>(wide.size()), out.data(), static_cast<int>(out.size()), nullptr, nullptr);
+			return out;
+		}
+
+		// the plugin a form comes from and its id there
+		bool Identify(const RE::TESForm* a_form, std::string& a_plugin, std::uint32_t& a_id)
+		{
+			const auto file = a_form ? a_form->GetFile(0) : nullptr;
+			if (!file) {
+				return false;  // made in game
+			}
+			a_plugin = file->GetFilename();
+			a_id = file->IsLight() ? a_form->GetFormID() & 0xFFF : a_form->GetFormID() & 0xFFFFFF;
+			return true;
+		}
+
+		int RuleIndex(std::string_view a_plugin, std::uint32_t a_id)
+		{
+			const std::string plugin(a_plugin);
+			const auto&       rules = Settings::Weapons();
+			for (std::size_t i = 0; i < rules.size(); ++i) {
+				if (rules[i].id == a_id && _stricmp(rules[i].plugin.c_str(), plugin.c_str()) == 0) {
+					return static_cast<int>(i);
+				}
+			}
+			return -1;
+		}
+
+		void WeaponsChanged()
+		{
+			Settings::SaveWeapons();
+			Detect::UpdateWeaponRules();
+		}
+
+		// added with the opposite of what it is now: you add a weapon to change it
+		void AddRule(const RE::TESForm* a_form, bool a_ghostNow)
+		{
+			Settings::WeaponRule rule;
+			if (!Identify(a_form, rule.plugin, rule.id) || RuleIndex(rule.plugin, rule.id) >= 0) {
+				return;
+			}
+			rule.name = Forms::Name(a_form);
+			rule.ghost = !a_ghostNow;
+			Settings::Weapons().push_back(std::move(rule));
+			WeaponsChanged();
+		}
+
+		bool IsGhostItem(const RE::TESForm* a_form)
+		{
+			if (const auto* weapon = a_form->As<RE::TESObjectWEAP>(); weapon) {
+				return Detect::IsGhostWeapon(weapon, nullptr);
+			}
+			return Detect::IsGhostAmmo(a_form->As<RE::TESAmmo>());
+		}
+
+		// loaded weapons and ammo whose names hold the text (at most 40)
+		std::vector<const RE::TESForm*> Search(const std::string& a_text)
+		{
+			std::vector<const RE::TESForm*> found;
+			auto* const                     handler = RE::TESDataHandler::GetSingleton();
+			if (!handler || a_text.size() < 2) {
+				return found;
+			}
+			const auto wanted = Lower(a_text);
+			auto       consider = [&](const RE::TESForm* a_form) {
+				const std::string_view name = a_form->GetName();
+				std::string            plugin;
+				std::uint32_t          id = 0;
+				if (found.size() < 40 && !name.empty() && Lower(name).find(wanted) != std::string::npos && Identify(a_form, plugin, id)) {
+					found.push_back(a_form);
+				}
+			};
+			for (const auto* weapon : handler->GetFormArray<RE::TESObjectWEAP>()) {
+				if (weapon && weapon->GetPlayable() && !weapon->IsBound() && weapon->GetWeaponType() != RE::WEAPON_TYPE::kHandToHandMelee) {
+					consider(weapon);
+				}
+			}
+			for (const auto* ammo : handler->GetFormArray<RE::TESAmmo>()) {
+				if (ammo && ammo->GetRuntimeData().data.flags.none(RE::AMMO_DATA::Flag::kNonPlayable)) {
+					consider(ammo);
+				}
+			}
+			std::ranges::sort(found, [](const auto* a, const auto* b) { return std::string_view(a->GetName()) < std::string_view(b->GetName()); });
+			return found;
+		}
+
+		// a weapon in the player's hands (or their ammo): its verdict and the button that puts it in the list
+		void HandItem(const char* a_what, const RE::TESForm* a_form, bool a_ghost)
+		{
+			if (!a_form) {
+				TextDisabled("%s: -", T(a_what));
+				return;
+			}
+			Text("%s: %s", T(a_what), Forms::Name(a_form).c_str());
+			Verdict(a_ghost, "hurts ghosts");
+			std::string   plugin;
+			std::uint32_t id = 0;
+			if (!Identify(a_form, plugin, id)) {
+				return;
+			}
+			SameLine();
+			if (RuleIndex(plugin, id) >= 0) {
+				TextDisabled("%s", T("in the list"));
+			} else if (SmallButton(std::format("{}##{}", T("Add to the list"), a_what).c_str())) {
+				AddRule(a_form, a_ghost);
+			}
+		}
+
+		void __stdcall RenderWeapons()
+		{
+			std::scoped_lock                       lock(Settings::Lock());
+			auto&                                  rules = Settings::Weapons();
+			static char                            search[64]{};
+			static std::string                     searched;
+			static std::vector<const RE::TESForm*> results;
+
+			TextWrapped("%s", T("Choose for single weapons and ammo whether they hurt ghosts. The list has the last word: a weapon in it with \"Hurts ghosts\" on always does, with it off it never does, whatever the switches on the Settings page say (silver, enchantments...). Spectral Poison works on any weapon."));
+
+			Heading("In your hands");
+			auto* const player = RE::PlayerCharacter::GetSingleton();
+			if (!player || !player->Is3DLoaded()) {
+				TextDisabled("%s", T("Load a game to see the status."));
+			} else {
+				for (const bool left : { false, true }) {
+					const auto* object = player->GetEquippedObject(left);
+					const auto* weapon = object ? object->As<RE::TESObjectWEAP>() : nullptr;
+					if (weapon && weapon->GetWeaponType() == RE::WEAPON_TYPE::kHandToHandMelee) {
+						weapon = nullptr;
+					}
+					const auto* entry = weapon ? player->GetEquippedEntryData(left) : nullptr;
+					HandItem(left ? "Left hand" : "Right hand", weapon, weapon && Detect::IsGhostWeapon(weapon, entry ? entry->GetEnchantment() : nullptr));
+				}
+				if (const auto* ammo = player->GetCurrentAmmo(); ammo) {
+					HandItem("Ammo", ammo, Detect::IsGhostAmmo(ammo));
+				}
+			}
+
+			Heading("Weapon list");
+			Hint("Hurts ghosts on: the weapon or ammo always hurts ghosts. Off: it never does, even if it is silver or has an undead bane enchantment. It counts for everyone who uses it, followers and enemies too.");
+			auto* const handler = RE::TESDataHandler::GetSingleton();
+			if (rules.empty()) {
+				TextDisabled("%s", T("None"));
+			} else if (BeginTable("weapons", 3, ImGuiTableFlags_RowBg | ImGuiTableFlags_SizingStretchProp)) {
+				TableSetupColumn(T("Hurts ghosts"), ImGuiTableColumnFlags_WidthFixed);
+				TableSetupColumn(T("Weapon"), ImGuiTableColumnFlags_WidthStretch);
+				TableSetupColumn("##remove", ImGuiTableColumnFlags_WidthFixed);
+				TableHeadersRow();
+				for (std::size_t i = 0; i < rules.size(); ++i) {
+					auto& rule = rules[i];
+					PushID(static_cast<int>(i));
+					TableNextRow();
+					TableNextColumn();
+					if (Checkbox("##ghost", &rule.ghost)) {
+						WeaponsChanged();
+					}
+					TableNextColumn();
+					const auto* form = handler ? handler->LookupForm(rule.id, rule.plugin) : nullptr;
+					const auto  name = form ? Forms::Name(form) : rule.name;
+					if (rule.ghost) {
+						TextColored(kGood, "%s", name.c_str());
+					} else {
+						Text("%s", name.c_str());
+					}
+					SameLine();
+					if (form) {
+						TextDisabled("%s", std::format("{} {:06X}", rule.plugin, rule.id).c_str());
+					} else {
+						TextColored(kWarn, "%s", F("{} is not loaded", rule.plugin).c_str());
+					}
+					TableNextColumn();
+					const bool removed = SmallButton("x");
+					PopID();
+					if (removed) {
+						rules.erase(rules.begin() + static_cast<std::ptrdiff_t>(i));
+						WeaponsChanged();
+						break;
+					}
+				}
+				EndTable();
+			}
+
+			Heading("Find a weapon");
+			SetNextItemWidth(260.0f);
+			InputTextWithHint("##search", T("part of its name"), search, sizeof(search));
+			Hint("Weapons and ammo (arrows, bolts) from every loaded plugin. Added ones get the opposite of what they are now: an ordinary weapon starts as hurting ghosts, a silver one as not; switch it in the list.");
+			if (searched != search) {
+				searched = search;
+				results = Search(searched);
+			}
+			if (searched.size() >= 2 && results.empty()) {
+				TextDisabled("%s", T("No weapon or ammo has that in its name"));
+			}
+			for (std::size_t i = 0; i < results.size(); ++i) {
+				const auto*   form = results[i];
+				std::string   plugin;
+				std::uint32_t id = 0;
+				Identify(form, plugin, id);
+				const bool ghost = IsGhostItem(form);
+				PushID(static_cast<int>(i) + 1000);
+				if (RuleIndex(plugin, id) >= 0) {
+					TextDisabled("%s", T("in the list"));
+				} else if (SmallButton(T("Add"))) {
+					AddRule(form, ghost);
+				}
+				SameLine();
+				Text("%s", Forms::Name(form).c_str());
+				Verdict(ghost, "hurts ghosts");
+				SameLine();
+				TextDisabled("%s", std::format("{} {:06X}", plugin, id).c_str());
+				PopID();
+			}
+		}
+
 		void __stdcall RenderLanguages();
 
 		// the sidebar pages: English name (the translation key), page, name it has in the framework now
@@ -208,6 +439,7 @@ namespace Menu
 		};
 		std::array pages{
 			Page{ "Settings", RenderSettings, {} },
+			Page{ "Weapons", RenderWeapons, {} },
 			Page{ "Status", RenderStatus, {} },
 			Page{ "Language", RenderLanguages, {} },
 		};

@@ -72,5 +72,22 @@
 	"Silver weapons count": "Серебряное оружие считается",
 	"Every weapon and ammo made of silver (WeapMaterialSilver): Silver Sword, Silver Greatsword, Bloodskal Blade, modded silver weapons.": "Любое оружие и боеприпасы из серебра (WeapMaterialSilver): серебряный меч, серебряный двуручный меч, Клинок Бладскаля, серебряное оружие из модов.",
 	"Dawnbreaker counts": "Рассвет считается",
-	"Also when a mod changes its enchantment or adds its own versions of it with the same enchantment (Zim's Immersive Artifacts...).": "Даже если мод меняет его зачарование или добавляет свои версии с тем же зачарованием (Zim's Immersive Artifacts...)."
+	"Also when a mod changes its enchantment or adds its own versions of it with the same enchantment (Zim's Immersive Artifacts...).": "Даже если мод меняет его зачарование или добавляет свои версии с тем же зачарованием (Zim's Immersive Artifacts...).",
+	"Weapons": "Оружие",
+	"Single weapons can be switched on or off on the Weapons page.": "Отдельное оружие можно включить или выключить на странице «Оружие».",
+	"Choose for single weapons and ammo whether they hurt ghosts. The list has the last word: a weapon in it with \"Hurts ghosts\" on always does, with it off it never does, whatever the switches on the Settings page say (silver, enchantments...). Spectral Poison works on any weapon.": "Выберите для отдельного оружия и боеприпасов, ранят ли они призраков. Последнее слово за списком: оружие из списка с включённым «Ранит призраков» ранит их всегда, с выключенным — никогда, что бы ни говорили переключатели на странице «Настройки» (серебро, зачарования...). Призрачный яд действует на любом оружии.",
+	"In your hands": "В ваших руках",
+	"hurts ghosts": "ранит призраков",
+	"in the list": "в списке",
+	"Add to the list": "Добавить в список",
+	"Weapon list": "Список оружия",
+	"Hurts ghosts on: the weapon or ammo always hurts ghosts. Off: it never does, even if it is silver or has an undead bane enchantment. It counts for everyone who uses it, followers and enemies too.": "«Ранит призраков» включено: оружие или боеприпас всегда ранит призраков. Выключено: никогда, даже если оно серебряное или зачаровано против нежити. Действует для всех, кто им пользуется, и для спутников, и для врагов.",
+	"Hurts ghosts": "Ранит призраков",
+	"Weapon": "Оружие",
+	"{} is not loaded": "{} не загружен",
+	"Find a weapon": "Найти оружие",
+	"part of its name": "часть названия",
+	"Weapons and ammo (arrows, bolts) from every loaded plugin. Added ones get the opposite of what they are now: an ordinary weapon starts as hurting ghosts, a silver one as not; switch it in the list.": "Оружие и боеприпасы (стрелы, болты) из всех загруженных плагинов. Добавленное получает противоположное тому, что сейчас: обычное оружие сначала ранит призраков, серебряное — нет; переключите в списке.",
+	"No weapon or ammo has that in its name": "Нет оружия или боеприпасов с таким названием",
+	"Add": "Добавить"
 }

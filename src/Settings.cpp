@@ -1,15 +1,49 @@
 #include "Settings.h"
 
+#include <nlohmann/json.hpp>
+
 namespace Settings
 {
 	namespace
 	{
 		constexpr auto kPath = "Data/SKSE/Plugins/IncorporealGhosts.ini";
 		constexpr auto kPatchDir = "Data/SKSE/Plugins/IncorporealGhosts";  // compatibility files: their lists are added
+		constexpr auto kWeaponsPath = "Data/SKSE/Plugins/IncorporealGhosts_Weapons.json";
 
-		Values     values;
-		Lists      lists;
-		std::mutex lock;
+		Values                  values;
+		Lists                   lists;
+		std::vector<WeaponRule> weapons;
+		std::mutex              lock;
+
+		void LoadWeapons()
+		{
+			weapons.clear();
+			std::ifstream file(kWeaponsPath);
+			if (!file) {
+				return;
+			}
+			nlohmann::json root;
+			try {
+				root = nlohmann::json::parse(file, nullptr, true, true);
+			} catch (const std::exception& e) {
+				logs::error("{}: {}", kWeaponsPath, e.what());
+				return;
+			}
+			for (const auto& item : root.value("weapons", nlohmann::json::array())) {
+				try {  // a broken entry is skipped, the rest still count
+					WeaponRule rule;
+					rule.plugin = item.value("plugin", "");
+					rule.name = item.value("name", "");
+					rule.ghost = item.value("ghost", true);
+					rule.id = static_cast<std::uint32_t>(std::stoul(item.value("id", ""), nullptr, 16));
+					if (!rule.plugin.empty()) {
+						weapons.push_back(std::move(rule));
+					}
+				} catch (const std::exception& e) {
+					logs::warn("{}: entry {} skipped ({})", kWeaponsPath, item.dump(), e.what());
+				}
+			}
+		}
 
 		std::string Trim(std::string_view a_text)
 		{
@@ -225,6 +259,22 @@ namespace Settings
 		logs::info("Settings: enabled {}, only hostile {}, followers {}, summons {}, magic immunity {}, undead bane {}, bound weapons {}, sound {}, Yrden radius x{}",
 			values.enabled, values.onlyHostile, values.affectFollowers, values.affectSummons, static_cast<int>(values.magic),
 			values.undeadBane, values.boundWeapons, values.sound, values.yrdenRadius);
+
+		LoadWeapons();
+		logs::info("Weapon list: {} weapons", weapons.size());
+	}
+
+	void SaveWeapons()
+	{
+		auto list = nlohmann::json::array();
+		for (const auto& rule : weapons) {
+			list.push_back({ { "plugin", rule.plugin }, { "id", std::format("0x{:06X}", rule.id) }, { "name", rule.name }, { "ghost", rule.ghost } });
+		}
+		std::ofstream file(kWeaponsPath, std::ios::trunc);
+		file << nlohmann::json{ { "weapons", list } }.dump(1, '\t') << '\n';
+		if (!file) {
+			logs::error("Couldn't write {}", kWeaponsPath);
+		}
 	}
 
 	void Save()
@@ -291,6 +341,8 @@ namespace Settings
 	Values& Get() { return values; }
 
 	const Lists& GetLists() { return lists; }
+
+	std::vector<WeaponRule>& Weapons() { return weapons; }
 
 	std::mutex& Lock() { return lock; }
 }

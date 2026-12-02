@@ -19,6 +19,9 @@ namespace Detect
 	bool        IsExcluded(RE::Actor* a_actor);
 	const char* KindName(Kind a_kind);
 
+	// the menu's weapon list (Settings::Weapons) changed: call with Settings::Lock() held
+	void UpdateWeaponRules();
+
 	bool IsGhostWeapon(const RE::TESObjectWEAP* a_weapon, const RE::EnchantmentItem* a_instanceEnchantment);
 	bool IsGhostAmmo(const RE::TESAmmo* a_ammo);
 	bool IsGhostEnchantment(const RE::EnchantmentItem* a_enchantment);

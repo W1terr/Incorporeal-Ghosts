@@ -69,10 +69,23 @@ namespace Settings
 		std::vector<std::string> poisonShader;       // on the coated weapon while it is drawn
 	};
 
-	void Load();
-	void Save();  // the [General] values back into the ini (comments and lists are kept)
+	// A weapon or ammo the player put on the menu's Weapons page: it hurts ghosts (ghost on) or never does (ghost off),
+	// whatever the switches and lists say. Kept in Data/SKSE/Plugins/IncorporealGhosts_Weapons.json (not shipped, so
+	// updating the mod keeps it).
+	struct WeaponRule
+	{
+		std::string   plugin;   // the file the weapon comes from
+		std::uint32_t id{ 0 };  // its id in that file (0xFFF part for light plugins)
+		std::string   name;     // shown when the plugin isn't loaded
+		bool          ghost{ true };
+	};
 
-	Values&      Get();
-	const Lists& GetLists();
-	std::mutex&  Lock();  // around changes from the menu
+	void Load();
+	void Save();         // the [General] values back into the ini (comments and lists are kept)
+	void SaveWeapons();  // the weapon list
+
+	Values&                  Get();
+	const Lists&             GetLists();
+	std::vector<WeaponRule>& Weapons();  // change only under Lock(), then SaveWeapons() and Detect::UpdateWeaponRules()
+	std::mutex&              Lock();     // around changes from the menu
 }

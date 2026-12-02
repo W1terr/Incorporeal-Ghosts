@@ -72,5 +72,22 @@
 	"Silver weapons count": "銀の武器を含める",
 	"Every weapon and ammo made of silver (WeapMaterialSilver): Silver Sword, Silver Greatsword, Bloodskal Blade, modded silver weapons.": "銀製のすべての武器と矢弾 (WeapMaterialSilver): シルバーソード、シルバーグレートソード、ブラッドスカルの剣、MOD の銀の武器。",
 	"Dawnbreaker counts": "ドーンブレイカーを含める",
-	"Also when a mod changes its enchantment or adds its own versions of it with the same enchantment (Zim's Immersive Artifacts...).": "MOD が付呪を変えたり、同じ付呪の独自版を追加した場合も含む (Zim's Immersive Artifacts など)。"
+	"Also when a mod changes its enchantment or adds its own versions of it with the same enchantment (Zim's Immersive Artifacts...).": "MOD が付呪を変えたり、同じ付呪の独自版を追加した場合も含む (Zim's Immersive Artifacts など)。",
+	"Weapons": "武器",
+	"Single weapons can be switched on or off on the Weapons page.": "個々の武器は「武器」ページでオン・オフできます。",
+	"Choose for single weapons and ammo whether they hurt ghosts. The list has the last word: a weapon in it with \"Hurts ghosts\" on always does, with it off it never does, whatever the switches on the Settings page say (silver, enchantments...). Spectral Poison works on any weapon.": "武器や矢弾ごとに、霊を傷つけるかどうかを選べます。リストが最優先です。リストの武器は「霊を傷つける」がオンなら常に傷つけ、オフなら決して傷つけません。設定ページのスイッチ（銀、付呪など）とは関係ありません。霊体の毒はどの武器にも効きます。",
+	"In your hands": "手に持っているもの",
+	"hurts ghosts": "霊を傷つける",
+	"in the list": "リストにあり",
+	"Add to the list": "リストに追加",
+	"Weapon list": "武器リスト",
+	"Hurts ghosts on: the weapon or ammo always hurts ghosts. Off: it never does, even if it is silver or has an undead bane enchantment. It counts for everyone who uses it, followers and enemies too.": "霊を傷つける オン：その武器や矢弾は常に霊を傷つけます。オフ：銀製でもアンデッド特効の付呪があっても決して傷つけません。使う者すべて（従者や敵も）に適用されます。",
+	"Hurts ghosts": "霊を傷つける",
+	"Weapon": "武器",
+	"{} is not loaded": "{} は読み込まれていません",
+	"Find a weapon": "武器を探す",
+	"part of its name": "名前の一部",
+	"Weapons and ammo (arrows, bolts) from every loaded plugin. Added ones get the opposite of what they are now: an ordinary weapon starts as hurting ghosts, a silver one as not; switch it in the list.": "読み込まれたすべてのプラグインの武器と矢弾（矢、ボルト）。追加したものは今と逆の状態になります。普通の武器は霊を傷つける状態、銀の武器は傷つけない状態から始まります。リストで切り替えてください。",
+	"No weapon or ammo has that in its name": "その名前の武器や矢弾はありません",
+	"Add": "追加"
 }

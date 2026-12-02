@@ -72,5 +72,22 @@
 	"Silver weapons count": "Silberwaffen zählen",
 	"Every weapon and ammo made of silver (WeapMaterialSilver): Silver Sword, Silver Greatsword, Bloodskal Blade, modded silver weapons.": "Jede Waffe und Munition aus Silber (WeapMaterialSilver): Silberschwert, Silber-Großschwert, Bloodskal-Klinge, Silberwaffen aus Mods.",
 	"Dawnbreaker counts": "Dämmerbrecher zählt",
-	"Also when a mod changes its enchantment or adds its own versions of it with the same enchantment (Zim's Immersive Artifacts...).": "Auch wenn eine Mod seine Verzauberung ändert oder eigene Versionen mit derselben Verzauberung hinzufügt (Zim's Immersive Artifacts...)."
+	"Also when a mod changes its enchantment or adds its own versions of it with the same enchantment (Zim's Immersive Artifacts...).": "Auch wenn eine Mod seine Verzauberung ändert oder eigene Versionen mit derselben Verzauberung hinzufügt (Zim's Immersive Artifacts...).",
+	"Weapons": "Waffen",
+	"Single weapons can be switched on or off on the Weapons page.": "Einzelne Waffen lassen sich auf der Seite Waffen ein- oder ausschalten.",
+	"Choose for single weapons and ammo whether they hurt ghosts. The list has the last word: a weapon in it with \"Hurts ghosts\" on always does, with it off it never does, whatever the switches on the Settings page say (silver, enchantments...). Spectral Poison works on any weapon.": "Lege für einzelne Waffen und Munition fest, ob sie Geister verletzen. Die Liste hat das letzte Wort: Eine Waffe darin mit „Verletzt Geister“ an verletzt sie immer, mit aus nie, egal was die Schalter auf der Seite Einstellungen sagen (Silber, Verzauberungen...). Geistergift wirkt auf jeder Waffe.",
+	"In your hands": "In deinen Händen",
+	"hurts ghosts": "verletzt Geister",
+	"in the list": "in der Liste",
+	"Add to the list": "Zur Liste hinzufügen",
+	"Weapon list": "Waffenliste",
+	"Hurts ghosts on: the weapon or ammo always hurts ghosts. Off: it never does, even if it is silver or has an undead bane enchantment. It counts for everyone who uses it, followers and enemies too.": "Verletzt Geister an: Die Waffe oder Munition verletzt Geister immer. Aus: nie, auch wenn sie aus Silber ist oder eine Verzauberung gegen Untote trägt. Das gilt für jeden, der sie benutzt, auch für Gefährten und Feinde.",
+	"Hurts ghosts": "Verletzt Geister",
+	"Weapon": "Waffe",
+	"{} is not loaded": "{} ist nicht geladen",
+	"Find a weapon": "Waffe suchen",
+	"part of its name": "Teil des Namens",
+	"Weapons and ammo (arrows, bolts) from every loaded plugin. Added ones get the opposite of what they are now: an ordinary weapon starts as hurting ghosts, a silver one as not; switch it in the list.": "Waffen und Munition (Pfeile, Bolzen) aus allen geladenen Plugins. Hinzugefügte bekommen das Gegenteil von dem, was sie jetzt sind: Eine gewöhnliche Waffe verletzt dann Geister, eine silberne nicht; in der Liste umschalten.",
+	"No weapon or ammo has that in its name": "Keine Waffe und keine Munition hat das im Namen",
+	"Add": "Hinzufügen"
 }

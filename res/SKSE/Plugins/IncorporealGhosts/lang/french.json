@@ -72,5 +72,22 @@
 	"Silver weapons count": "Les armes en argent comptent",
 	"Every weapon and ammo made of silver (WeapMaterialSilver): Silver Sword, Silver Greatsword, Bloodskal Blade, modded silver weapons.": "Toute arme et munition en argent (WeapMaterialSilver) : épée en argent, épée à deux mains en argent, Lame de Bloodskal, armes en argent de mods.",
 	"Dawnbreaker counts": "Aube compte",
-	"Also when a mod changes its enchantment or adds its own versions of it with the same enchantment (Zim's Immersive Artifacts...).": "Même quand un mod change son enchantement ou ajoute ses propres versions avec le même enchantement (Zim's Immersive Artifacts...)."
+	"Also when a mod changes its enchantment or adds its own versions of it with the same enchantment (Zim's Immersive Artifacts...).": "Même quand un mod change son enchantement ou ajoute ses propres versions avec le même enchantement (Zim's Immersive Artifacts...).",
+	"Weapons": "Armes",
+	"Single weapons can be switched on or off on the Weapons page.": "Chaque arme peut être activée ou désactivée dans la page Armes.",
+	"Choose for single weapons and ammo whether they hurt ghosts. The list has the last word: a weapon in it with \"Hurts ghosts\" on always does, with it off it never does, whatever the switches on the Settings page say (silver, enchantments...). Spectral Poison works on any weapon.": "Choisissez, arme par arme et munition par munition, si elles blessent les fantômes. La liste a le dernier mot : une arme de la liste avec « Blesse les fantômes » coché les blesse toujours, décoché jamais, quels que soient les réglages de la page Réglages (argent, enchantements...). Le Poison spectral fonctionne sur n'importe quelle arme.",
+	"In your hands": "Dans vos mains",
+	"hurts ghosts": "blesse les fantômes",
+	"in the list": "dans la liste",
+	"Add to the list": "Ajouter à la liste",
+	"Weapon list": "Liste des armes",
+	"Hurts ghosts on: the weapon or ammo always hurts ghosts. Off: it never does, even if it is silver or has an undead bane enchantment. It counts for everyone who uses it, followers and enemies too.": "Blesse les fantômes coché : l'arme ou la munition blesse toujours les fantômes. Décoché : jamais, même si elle est en argent ou porte un enchantement contre les morts-vivants. Cela vaut pour tous ceux qui l'utilisent, compagnons et ennemis compris.",
+	"Hurts ghosts": "Blesse les fantômes",
+	"Weapon": "Arme",
+	"{} is not loaded": "{} n'est pas chargé",
+	"Find a weapon": "Trouver une arme",
+	"part of its name": "une partie de son nom",
+	"Weapons and ammo (arrows, bolts) from every loaded plugin. Added ones get the opposite of what they are now: an ordinary weapon starts as hurting ghosts, a silver one as not; switch it in the list.": "Armes et munitions (flèches, carreaux) de tous les plugins chargés. Une arme ajoutée reçoit l'inverse de ce qu'elle est maintenant : une arme ordinaire commence comme blessant les fantômes, une arme en argent comme ne les blessant pas ; changez-le dans la liste.",
+	"No weapon or ammo has that in its name": "Aucune arme ni munition n'a cela dans son nom",
+	"Add": "Ajouter"
 }

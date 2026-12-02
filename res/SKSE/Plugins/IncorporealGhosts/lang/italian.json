@@ -72,5 +72,22 @@
 	"Silver weapons count": "Contano le armi d'argento",
 	"Every weapon and ammo made of silver (WeapMaterialSilver): Silver Sword, Silver Greatsword, Bloodskal Blade, modded silver weapons.": "Ogni arma e munizione d'argento (WeapMaterialSilver): spada d'argento, spadone d'argento, Lama di Bloodskal, armi d'argento delle mod.",
 	"Dawnbreaker counts": "Conta Alba",
-	"Also when a mod changes its enchantment or adds its own versions of it with the same enchantment (Zim's Immersive Artifacts...).": "Anche quando una mod cambia il suo incantamento o aggiunge sue versioni con lo stesso incantamento (Zim's Immersive Artifacts...)."
+	"Also when a mod changes its enchantment or adds its own versions of it with the same enchantment (Zim's Immersive Artifacts...).": "Anche quando una mod cambia il suo incantamento o aggiunge sue versioni con lo stesso incantamento (Zim's Immersive Artifacts...).",
+	"Weapons": "Armi",
+	"Single weapons can be switched on or off on the Weapons page.": "Le singole armi si possono attivare o disattivare nella pagina Armi.",
+	"Choose for single weapons and ammo whether they hurt ghosts. The list has the last word: a weapon in it with \"Hurts ghosts\" on always does, with it off it never does, whatever the switches on the Settings page say (silver, enchantments...). Spectral Poison works on any weapon.": "Scegli per singole armi e munizioni se feriscono i fantasmi. La lista ha l'ultima parola: un'arma nella lista con \"Ferisce i fantasmi\" attivo li ferisce sempre, disattivo mai, qualunque cosa dicano gli interruttori della pagina Impostazioni (argento, incantamenti...). Il Veleno spettrale funziona su qualsiasi arma.",
+	"In your hands": "Nelle tue mani",
+	"hurts ghosts": "ferisce i fantasmi",
+	"in the list": "nella lista",
+	"Add to the list": "Aggiungi alla lista",
+	"Weapon list": "Lista delle armi",
+	"Hurts ghosts on: the weapon or ammo always hurts ghosts. Off: it never does, even if it is silver or has an undead bane enchantment. It counts for everyone who uses it, followers and enemies too.": "Ferisce i fantasmi attivo: l'arma o la munizione ferisce sempre i fantasmi. Disattivo: mai, anche se è d'argento o ha un incantamento contro i non morti. Vale per chiunque la usi, anche seguaci e nemici.",
+	"Hurts ghosts": "Ferisce i fantasmi",
+	"Weapon": "Arma",
+	"{} is not loaded": "{} non è caricato",
+	"Find a weapon": "Trova un'arma",
+	"part of its name": "parte del nome",
+	"Weapons and ammo (arrows, bolts) from every loaded plugin. Added ones get the opposite of what they are now: an ordinary weapon starts as hurting ghosts, a silver one as not; switch it in the list.": "Armi e munizioni (frecce, dardi) da tutti i plugin caricati. Quelle aggiunte ricevono l'opposto di ciò che sono ora: un'arma comune parte come se ferisse i fantasmi, una d'argento come se non li ferisse; cambialo nella lista.",
+	"No weapon or ammo has that in its name": "Nessuna arma o munizione ha questo nel nome",
+	"Add": "Aggiungi"
 }

@@ -72,5 +72,22 @@
 	"Silver weapons count": "Cuentan las armas de plata",
 	"Every weapon and ammo made of silver (WeapMaterialSilver): Silver Sword, Silver Greatsword, Bloodskal Blade, modded silver weapons.": "Toda arma y munición de plata (WeapMaterialSilver): espada de plata, mandoble de plata, Hoja de Bloodskal, armas de plata de mods.",
 	"Dawnbreaker counts": "Cuenta Rompealbas",
-	"Also when a mod changes its enchantment or adds its own versions of it with the same enchantment (Zim's Immersive Artifacts...).": "También si un mod cambia su encantamiento o añade sus propias versiones con el mismo encantamiento (Zim's Immersive Artifacts...)."
+	"Also when a mod changes its enchantment or adds its own versions of it with the same enchantment (Zim's Immersive Artifacts...).": "También si un mod cambia su encantamiento o añade sus propias versiones con el mismo encantamiento (Zim's Immersive Artifacts...).",
+	"Weapons": "Armas",
+	"Single weapons can be switched on or off on the Weapons page.": "Cada arma se puede activar o desactivar en la página Armas.",
+	"Choose for single weapons and ammo whether they hurt ghosts. The list has the last word: a weapon in it with \"Hurts ghosts\" on always does, with it off it never does, whatever the switches on the Settings page say (silver, enchantments...). Spectral Poison works on any weapon.": "Elige para armas y munición sueltas si hieren a los fantasmas. La lista tiene la última palabra: un arma de la lista con \"Hiere a los fantasmas\" activado siempre los hiere, desactivado nunca, digan lo que digan los interruptores de la página Ajustes (plata, encantamientos...). El Veneno espectral funciona en cualquier arma.",
+	"In your hands": "En tus manos",
+	"hurts ghosts": "hiere a los fantasmas",
+	"in the list": "en la lista",
+	"Add to the list": "Añadir a la lista",
+	"Weapon list": "Lista de armas",
+	"Hurts ghosts on: the weapon or ammo always hurts ghosts. Off: it never does, even if it is silver or has an undead bane enchantment. It counts for everyone who uses it, followers and enemies too.": "Hiere a los fantasmas activado: el arma o la munición siempre hiere a los fantasmas. Desactivado: nunca, aunque sea de plata o tenga un encantamiento contra no muertos. Vale para todo el que la use, también seguidores y enemigos.",
+	"Hurts ghosts": "Hiere a los fantasmas",
+	"Weapon": "Arma",
+	"{} is not loaded": "{} no está cargado",
+	"Find a weapon": "Buscar un arma",
+	"part of its name": "parte de su nombre",
+	"Weapons and ammo (arrows, bolts) from every loaded plugin. Added ones get the opposite of what they are now: an ordinary weapon starts as hurting ghosts, a silver one as not; switch it in the list.": "Armas y munición (flechas, virotes) de todos los plugins cargados. Las añadidas reciben lo contrario de lo que son ahora: un arma corriente empieza hiriendo a los fantasmas, una de plata sin herirlos; cámbialo en la lista.",
+	"No weapon or ammo has that in its name": "Ningún arma ni munición tiene eso en su nombre",
+	"Add": "Añadir"
 }

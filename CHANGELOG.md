@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.2
+
+- Weapons page in the menu: put single weapons and ammo in a list and choose whether each one hurts ghosts. On: it
+  always does; off: it never does, even if it is silver, Dawnbreaker or has an undead bane enchantment. Add what you
+  hold with one click, or find any loaded weapon or arrow by name. The list counts for everyone who uses the weapon and
+  is kept in `SKSE/Plugins/IncorporealGhosts_Weapons.json`, so updating the mod keeps it
+
 ## 2.1
 
 - The Witcher Signs is optional: it is no longer a master of IncorporealGhosts.esp. Without it there is no Yrden, and

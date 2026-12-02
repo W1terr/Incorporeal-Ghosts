@@ -72,5 +72,22 @@
 	"Silver weapons count": "Broń ze srebra się liczy",
 	"Every weapon and ammo made of silver (WeapMaterialSilver): Silver Sword, Silver Greatsword, Bloodskal Blade, modded silver weapons.": "Każda broń i amunicja ze srebra (WeapMaterialSilver): srebrny miecz, srebrny miecz dwuręczny, Ostrze Bloodskal, srebrna broń z modów.",
 	"Dawnbreaker counts": "Świt się liczy",
-	"Also when a mod changes its enchantment or adds its own versions of it with the same enchantment (Zim's Immersive Artifacts...).": "Także gdy mod zmienia jego zaklęcie lub dodaje własne wersje z tym samym zaklęciem (Zim's Immersive Artifacts...)."
+	"Also when a mod changes its enchantment or adds its own versions of it with the same enchantment (Zim's Immersive Artifacts...).": "Także gdy mod zmienia jego zaklęcie lub dodaje własne wersje z tym samym zaklęciem (Zim's Immersive Artifacts...).",
+	"Weapons": "Broń",
+	"Single weapons can be switched on or off on the Weapons page.": "Pojedynczą broń można włączyć lub wyłączyć na stronie Broń.",
+	"Choose for single weapons and ammo whether they hurt ghosts. The list has the last word: a weapon in it with \"Hurts ghosts\" on always does, with it off it never does, whatever the switches on the Settings page say (silver, enchantments...). Spectral Poison works on any weapon.": "Wybierz dla pojedynczej broni i amunicji, czy rani duchy. Lista ma ostatnie słowo: broń z listy z włączonym „Rani duchy” zawsze je rani, z wyłączonym nigdy, bez względu na przełączniki na stronie Ustawienia (srebro, zaklęcia...). Widmowa trucizna działa na każdej broni.",
+	"In your hands": "W twoich rękach",
+	"hurts ghosts": "rani duchy",
+	"in the list": "na liście",
+	"Add to the list": "Dodaj do listy",
+	"Weapon list": "Lista broni",
+	"Hurts ghosts on: the weapon or ammo always hurts ghosts. Off: it never does, even if it is silver or has an undead bane enchantment. It counts for everyone who uses it, followers and enemies too.": "Rani duchy włączone: broń lub amunicja zawsze rani duchy. Wyłączone: nigdy, nawet jeśli jest ze srebra lub ma zaklęcie przeciw nieumarłym. Dotyczy każdego, kto jej używa, także towarzyszy i wrogów.",
+	"Hurts ghosts": "Rani duchy",
+	"Weapon": "Broń",
+	"{} is not loaded": "{} nie jest wczytany",
+	"Find a weapon": "Znajdź broń",
+	"part of its name": "część nazwy",
+	"Weapons and ammo (arrows, bolts) from every loaded plugin. Added ones get the opposite of what they are now: an ordinary weapon starts as hurting ghosts, a silver one as not; switch it in the list.": "Broń i amunicja (strzały, bełty) ze wszystkich wczytanych pluginów. Dodana dostaje odwrotność tego, czym jest teraz: zwykła broń zaczyna jako raniąca duchy, srebrna jako nieraniąca; zmień to na liście.",
+	"No weapon or ammo has that in its name": "Żadna broń ani amunicja nie ma tego w nazwie",
+	"Add": "Dodaj"
 }

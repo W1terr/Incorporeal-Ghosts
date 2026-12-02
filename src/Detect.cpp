@@ -48,6 +48,21 @@ namespace Detect
 		std::unordered_map<RE::FormID, Cached> cache;
 		std::mutex                             cacheLock;
 
+		// the menu's weapon list: form -> hurts ghosts or not (swapped whole, read from any thread)
+		using Rules = std::unordered_map<const RE::TESForm*, bool>;
+		std::atomic<std::shared_ptr<const Rules>> rules;
+
+		std::optional<bool> RuleOf(const RE::TESForm* a_form)
+		{
+			const auto current = rules.load(std::memory_order_acquire);
+			if (current) {
+				if (const auto it = current->find(a_form); it != current->end()) {
+					return it->second;
+				}
+			}
+			return std::nullopt;
+		}
+
 		template <class T>
 		Set<T> ToSet(const std::vector<T*>& a_forms)
 		{
@@ -251,8 +266,32 @@ namespace Detect
 		logs::info("Yrden: {} hazards, {} hazard effects, {} reveal effects; magic always allowed with {} keywords",
 			data.hazards.size(), data.hazardEffects.size(), data.revealEffects.size(), data.magicKeywords.size());
 
+		{
+			std::scoped_lock lock(Settings::Lock());
+			UpdateWeaponRules();
+		}
+
 		std::scoped_lock lock(cacheLock);
 		cache.clear();
+	}
+
+	void UpdateWeaponRules()
+	{
+		auto        next = std::make_shared<Rules>();
+		auto* const handler = RE::TESDataHandler::GetSingleton();
+		std::size_t missing = 0;
+		for (const auto& rule : Settings::Weapons()) {
+			auto* const form = handler ? handler->LookupForm(rule.id, rule.plugin) : nullptr;
+			if (form && form->Is(RE::FormType::Weapon, RE::FormType::Ammo)) {
+				(*next)[form] = rule.ghost;
+			} else {
+				++missing;
+			}
+		}
+		if (Settings::Get().debugLog || missing > 0) {
+			logs::info("Weapon list: {} weapons in this load order, {} not found", next->size(), missing);
+		}
+		rules.store(std::move(next), std::memory_order_release);
 	}
 
 	Kind GhostKind(RE::Actor* a_actor)
@@ -316,6 +355,9 @@ namespace Detect
 		if (!a_weapon) {
 			return false;
 		}
+		if (const auto listed = RuleOf(a_weapon)) {
+			return *listed;  // the menu's weapon list has the last word
+		}
 		if (data.weapons.contains(a_weapon) || HasAny(a_weapon, data.weaponKeywords)) {
 			return true;
 		}
@@ -336,8 +378,14 @@ namespace Detect
 
 	bool IsGhostAmmo(const RE::TESAmmo* a_ammo)
 	{
-		return a_ammo && (data.weapons.contains(a_ammo) || HasAny(a_ammo->AsKeywordForm(), data.weaponKeywords) ||
-							 (Settings::Get().silverWeapons && HasAny(a_ammo->AsKeywordForm(), data.silverKeywords)));
+		if (!a_ammo) {
+			return false;
+		}
+		if (const auto listed = RuleOf(a_ammo)) {
+			return *listed;
+		}
+		return data.weapons.contains(a_ammo) || HasAny(a_ammo->AsKeywordForm(), data.weaponKeywords) ||
+		       (Settings::Get().silverWeapons && HasAny(a_ammo->AsKeywordForm(), data.silverKeywords));
 	}
 
 	bool HandHasGhostWeapon(RE::Actor* a_actor, bool a_leftHand)
